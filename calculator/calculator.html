@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #222;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+  }
+
+  #disp {
+    background: #111;
+    color: #0f0;
+    font-size: 2em;
+    text-align: right;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    width: 220px;
+    overflow: hidden;
+  }
+
+  button {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background: #555;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #777;
+  }
+
+  .op {
+    background: #ff9500;
+  }
+
+  .op:hover {
+    background: #ffa733;
+  }
+
+  .eq {
+    background: #28a745;
+  }
+
+  .eq:hover {
+    background: #45d167;
+  }
+
+  .clr {
+    background: #dc3545;
+  }
+
+  .clr:hover {
+    background: #f55b6b;
+  }
+</style>
+</head>
+<body>
+  <div id="disp">0</div>
+  <div>
+    <button>7</button><button>8</button><button>9</button><button class="op">/</button><br>
+    <button>4</button><button>5</button><button>6</button><button class="op">*</button><br>
+    <button>1</button><button>2</button><button>3</button><button class="op">-</button><br>
+    <button>0</button><button class="clr">C</button><button class="eq">=</button><button class="op">+</button>
+  </div>
+
+<script>
+  let a = '';
+  let b = '';
+  let c = '';
+  let res = null;
+  let disp = document.getElementById('disp');
+
+  function add(x, y){ return x + y; }
+  function sub(x, y){ return x - y; }
+  function mul(x, y){ return x * y; }
+  function div(x, y){ 
+    if (y === 0) return "Err: ÷0";
+    return x / y; 
+  }
+
+  function operate(op, x, y){
+    if(op === '+') return add(x,y);
+    if(op === '-') return sub(x,y);
+    if(op === '*') return mul(x,y);
+    if(op === '/') return div(x,y);
+  }
+
+  document.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      let v = btn.textContent;
+
+      if(!isNaN(v)){
+        if(c === ''){
+          a += v;
+          disp.textContent = a;
+        } else {
+          b += v;
+          disp.textContent = b;
+        }
+      }
+      else if(['+','-','*','/'].includes(v)){
+        if(a !== '' && b !== ''){
+          a = operate(c, +a, +b);
+          disp.textContent = a;
+          b = '';
+        }
+        c = v;
+      }
+      else if(v === '='){
+        if(a !== '' && c !== '' && b !== ''){
+          res = operate(c, +a, +b);
+          if(typeof res === 'number') res = Math.round(res * 1000) / 1000;
+          disp.textContent = res;
+          a = res.toString();
+          b = '';
+          c = '';
+        }
+      }
+      else if(v === 'C'){
+        a = '';
+        b = '';
+        c = '';
+        disp.textContent = '0';
+      }
+    };
+  });
+</script>
+</body>
+</html>
